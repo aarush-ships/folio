@@ -3,9 +3,10 @@ resolver = "2"
 members = [
     "crates/folio-core",
     "crates/folio-cli",
+    "crates/folio-ui",
 ]
 exclude = [
-    "crates/folio-wasm",
+    "crates/folio-desktop",
 ]
 
 [workspace.package]

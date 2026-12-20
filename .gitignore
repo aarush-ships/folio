@@ -1,6 +1,7 @@
 /target/
-crates/folio-wasm/pkg/
-crates/folio-wasm/target/
+crates/folio-ui/dist/
+crates/folio-desktop/target/
+crates/folio-desktop/gen/
 **/*.rs.bk
 *.pdb
 .DS_Store

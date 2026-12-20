@@ -18,7 +18,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     permissions:
       pages: write
       id-token: write
@@ -28,13 +28,34 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Install Rust with wasm32 target
+        run: |
+          rustup toolchain install stable --target wasm32-unknown-unknown
+          rustup default stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install Trunk
+        uses: taiki-e/install-action@v2
+        with:
+          tool: trunk
+
+      - name: Build Rust/WASM site for /folio/
+        working-directory: crates/folio-ui
+        env:
+          FOLIO_BASE: /folio
+        run: |
+          trunk build --release --public-url /folio/
+          cp dist/index.html dist/404.html
+          touch dist/.nojekyll
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
 
-      - name: Upload web directory artifact
+      - name: Upload site artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
-          path: web
+          path: crates/folio-ui/dist
 
       - name: Deploy to GitHub Pages
         id: deployment

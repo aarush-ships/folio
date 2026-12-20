@@ -1,0 +1,10 @@
+[build]
+target = "index.html"
+dist = "dist"
+filehash = true
+
+[serve]
+port = 8080
+
+[tools]
+tailwindcss = "4.1.18"

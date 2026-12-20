@@ -1,37 +1,37 @@
-# Folio Multi-Platform Deployment Guide
+# Folio Deployment Guide
 
-Folio's web workbench (`web/index.html`) is a zero-dependency static site (`< 60 KiB` without WASM, `< 250 KiB` with compiled `.wasm`). Every deployment target below runs on a **$0 free tier** with strict security headers.
+Folio's web app is a static Rust/WebAssembly bundle built by Trunk from `crates/folio-ui` into `crates/folio-ui/dist`. Fonts and assets are bundled locally; the bundle makes no third-party requests.
 
-## 1. Cloudflare Pages (Primary — Unlimited Bandwidth, $0)
-
-### Option A: Drag-and-Drop Zip
-1. Open Cloudflare Dashboard -> **Workers & Pages** -> **Create** -> **Pages** -> **Upload assets**.
-2. Name the project `folio` and drop `folio-cloudflare.zip` (contains `index.html` and `_headers`).
-
-### Option B: Wrangler CLI
 ```bash
-cp deploy/cloudflare/_headers web/_headers
-npx wrangler pages deploy web --project-name folio
+rustup target add wasm32-unknown-unknown
+cargo install --locked trunk
+cd crates/folio-ui && trunk build --release
 ```
 
-### Option C: GitHub Integration
-- **Build command:** *(leave empty)*
-- **Build output directory:** `web`
+`dist/` includes `_headers` (CSP with `'wasm-unsafe-eval'`, COOP/COEP/CORP, HSTS) and `_redirects` (SPA fallback for `/workbench`, `/docs`, `/security`).
 
-## 2. GitHub Pages ($0)
-The repository ships `.github/workflows/pages.yml`. In your GitHub repo:
-1. Go to **Settings -> Pages -> Build and deployment -> Source: GitHub Actions**.
-2. Push to `main` to deploy `web/` automatically.
+## 1. GitHub Pages
+`.github/workflows/pages.yml` builds with `FOLIO_BASE=/folio trunk build --release --public-url /folio/`, copies `index.html` to `404.html` for deep links, and deploys on every push to `main`. Set **Settings → Pages → Source: GitHub Actions**.
 
-## 3. Netlify ($0)
-Copy `deploy/netlify.toml` to the repository root (or point Netlify publish directory to `web`). Security headers are applied automatically.
+## 2. Cloudflare Pages
+- **Wrangler:** `npx wrangler pages deploy crates/folio-ui/dist --project-name folio`
+- **Git integration:** build command `rustup target add wasm32-unknown-unknown && cargo install --locked trunk && cd crates/folio-ui && trunk build --release`, output directory `crates/folio-ui/dist`.
 
-## 4. Vercel ($0)
-Copy `deploy/vercel.json` to the repository root and run:
-```bash
-npx vercel --prod
-```
+## 3. Netlify
+Use `deploy/netlify.toml` (base `crates/folio-ui`, publish `dist`).
 
-## 5. Local Offline / Native CLI ($0, Zero Network)
-- **Browser:** Double-click `web/index.html` in Chrome, Edge, Firefox, or Safari.
-- **Native CLI:** Run `cargo build --workspace --release` and invoke `target/release/folio`.
+## 4. Vercel
+Use `deploy/vercel.json` (output `crates/folio-ui/dist`, SPA rewrite).
+
+## 5. Native apps
+`.github/workflows/release.yml` runs on any `v*` tag (or manually) and attaches to the GitHub release:
+
+| Platform | Output |
+| :--- | :--- |
+| Windows x64 | NSIS `.exe` installer, `.msi` |
+| macOS arm64 / x64 | `.dmg` |
+| Linux x64 | `.AppImage`, `.deb`, `.rpm` |
+| Android | universal signed `.apk` |
+| All desktop OSes | standalone `folio` CLI binary |
+
+iOS is not built: installing an iPhone app requires a paid Apple Developer account and code signing.

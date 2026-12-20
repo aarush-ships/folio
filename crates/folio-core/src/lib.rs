@@ -7,9 +7,12 @@
 //! byte offsets and stream `/Length` values remain intact. A mandatory post-redaction
 //! byte audit fails closed (`FolioError::AuditFailed`) on any surviving occurrence.
 
+pub mod fixtures;
 pub mod lexer;
 pub mod parser;
 pub mod redact;
+pub mod report;
+pub mod sha256;
 pub mod stream;
 
 use std::error::Error;

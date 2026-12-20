@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="Folio four-stage equal-length byte excision pipeline">
+  <rect width="960" height="220" rx="12" fill="#FDFDFB" stroke="#161715" stroke-opacity="0.14"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#52544D">
+    <text x="36" y="42">STAGE 01</text>
+    <text x="276" y="42">STAGE 02</text>
+    <text x="516" y="42">STAGE 03</text>
+    <text x="756" y="42">STAGE 04</text>
+  </g>
+  <g>
+    <rect x="24" y="56" width="204" height="128" rx="8" fill="#F6F5F0" stroke="#161715" stroke-opacity="0.16"/>
+    <text x="36" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#161715">Structural Gate</text>
+    <text x="36" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#52544D">Parse %PDF-x.y, xref</text>
+    <text x="36" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#52544D">Reject /Encrypt, /ObjStm</text>
+    <text x="36" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#B42318">BLOCKED on encrypted</text>
+
+    <line x1="228" y1="120" x2="264" y2="120" stroke="#3F4E3C" stroke-width="1.5"/>
+    <polygon points="260,115 268,120 260,125" fill="#3F4E3C"/>
+
+    <rect x="264" y="56" width="204" height="128" rx="8" fill="#F6F5F0" stroke="#161715" stroke-opacity="0.16"/>
+    <text x="276" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#161715">Stream Filter Gate</text>
+    <text x="276" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#52544D">String-aware dict scan</text>
+    <text x="276" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#52544D">Ignores (endstream) decoy</text>
+    <text x="276" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#B42318">BLOCKED on Flate/LZW</text>
+
+    <line x1="468" y1="120" x2="504" y2="120" stroke="#3F4E3C" stroke-width="1.5"/>
+    <polygon points="500,115 508,120 500,125" fill="#3F4E3C"/>
+
+    <rect x="504" y="56" width="204" height="128" rx="8" fill="#F6F5F0" stroke="#3F4E3C" stroke-width="1.5"/>
+    <text x="516" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#161715">In-Place 0x20 Excision</text>
+    <text x="516" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#52544D">Tj, TJ arrays, ', ", hex</text>
+    <text x="516" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#52544D">Info dict + XMP packets</text>
+    <text x="516" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#3F4E3C">Exact xref &amp; /Length</text>
+
+    <line x1="708" y1="120" x2="744" y2="120" stroke="#3F4E3C" stroke-width="1.5"/>
+    <polygon points="740,115 748,120 740,125" fill="#3F4E3C"/>
+
+    <rect x="744" y="56" width="192" height="128" rx="8" fill="#ECEAE2" stroke="#3F4E3C" stroke-width="1.5"/>
+    <text x="756" y="84" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#161715">Fail-Closed Audit</text>
+    <text x="756" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#52544D">Re-scan raw + decoded</text>
+    <text x="756" y="126" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#52544D">Verify length &amp; xref</text>
+    <text x="756" y="160" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#3F4E3C">0 bytes remaining</text>
+  </g>
+</svg>
