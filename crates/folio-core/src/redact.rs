@@ -272,7 +272,11 @@ fn overwrite_span(out: &mut [u8], start: usize, end: usize, is_hex: bool) {
         let mut nibble_idx = 0usize;
         for b in &mut out[start..end] {
             if hex_val(*b).is_some() {
-                *b = if nibble_idx.is_multiple_of(2) { b'2' } else { b'0' };
+                *b = if nibble_idx.is_multiple_of(2) {
+                    b'2'
+                } else {
+                    b'0'
+                };
                 nibble_idx += 1;
             }
         }
