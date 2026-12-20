@@ -44,12 +44,11 @@ pub fn extract_stream_text_and_filters(bytes: &[u8]) -> Result<Vec<StreamBlock>,
             pos = kw_pos + 6;
             continue;
         }
-        let (dict_start, dict_end) = find_enclosing_dict(bytes, kw_pos).ok_or(
-            FolioError::MalformedObject {
+        let (dict_start, dict_end) =
+            find_enclosing_dict(bytes, kw_pos).ok_or(FolioError::MalformedObject {
                 offset: kw_pos,
                 detail: "stream missing enclosing dictionary '<< ... >>'",
-            },
-        )?;
+            })?;
         let dict_slice = &bytes[dict_start..dict_end];
         check_stream_filters(dict_slice)?;
 
@@ -342,11 +341,7 @@ pub fn parse_content_text_ops(
                 let lit = parse_literal_string(stream_data, pos, base_offset)?;
                 let next = skip_ws_and_comments(stream_data, lit.raw_end - base_offset);
                 if let Some(op_len) = match_single_text_op(stream_data, next) {
-                    let sources = lit
-                        .byte_spans
-                        .iter()
-                        .map(|&(s, e)| (s, e, false))
-                        .collect();
+                    let sources = lit.byte_spans.iter().map(|&(s, e)| (s, e, false)).collect();
                     let decoded_text = decode_pdf_metadata_bytes(&lit.bytes);
                     ops.push(TextOp {
                         is_tj_array: false,
@@ -364,11 +359,7 @@ pub fn parse_content_text_ops(
                 let hex = parse_hex_string(stream_data, pos, base_offset)?;
                 let next = skip_ws_and_comments(stream_data, hex.raw_end - base_offset);
                 if let Some(op_len) = match_single_text_op(stream_data, next) {
-                    let sources = hex
-                        .byte_spans
-                        .iter()
-                        .map(|&(s, e)| (s, e, true))
-                        .collect();
+                    let sources = hex.byte_spans.iter().map(|&(s, e)| (s, e, true)).collect();
                     let decoded_text = decode_pdf_metadata_bytes(&hex.bytes);
                     ops.push(TextOp {
                         is_tj_array: false,

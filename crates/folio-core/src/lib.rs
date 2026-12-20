@@ -42,21 +42,39 @@ pub enum FolioError {
 impl fmt::Display for FolioError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::InvalidHeader => write!(f, "invalid PDF header: missing %PDF-x.y within first 1024 bytes"),
+            Self::InvalidHeader => write!(
+                f,
+                "invalid PDF header: missing %PDF-x.y within first 1024 bytes"
+            ),
             Self::MissingStartXref => write!(f, "missing startxref or %%EOF trailer anchor"),
             Self::MalformedObject { offset, detail } => {
                 write!(f, "malformed PDF object at byte offset {offset}: {detail}")
             }
             Self::UnsupportedFilter { filter } => {
-                write!(f, "unsupported stream filter '{filter}': fail-closed in Folio v1")
+                write!(
+                    f,
+                    "unsupported stream filter '{filter}': fail-closed in Folio v1"
+                )
             }
-            Self::EncryptedDocument => write!(f, "encrypted PDF (/Encrypt) is rejected fail-closed in Folio v1"),
-            Self::EmptyPattern => write!(f, "redaction pattern must be non-empty and contain non-whitespace bytes"),
+            Self::EncryptedDocument => write!(
+                f,
+                "encrypted PDF (/Encrypt) is rejected fail-closed in Folio v1"
+            ),
+            Self::EmptyPattern => write!(
+                f,
+                "redaction pattern must be non-empty and contain non-whitespace bytes"
+            ),
             Self::InputTooLarge { size, max } => {
-                write!(f, "input size {size} bytes exceeds safety limit of {max} bytes")
+                write!(
+                    f,
+                    "input size {size} bytes exceeds safety limit of {max} bytes"
+                )
             }
             Self::AuditFailed { remaining } => {
-                write!(f, "post-redaction byte audit failed: {remaining} surviving match(es) detected")
+                write!(
+                    f,
+                    "post-redaction byte audit failed: {remaining} surviving match(es) detected"
+                )
             }
             Self::Io(err) => write!(f, "I/O error: {err}"),
         }

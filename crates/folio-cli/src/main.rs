@@ -158,9 +158,7 @@ fn run_redact(args: &[String]) -> u8 {
 
 fn run_audit(args: &[String]) -> u8 {
     if args.len() < 3 {
-        eprintln!(
-            "usage: folio audit <file.pdf> --pattern <secret> [--case-insensitive]"
-        );
+        eprintln!("usage: folio audit <file.pdf> --pattern <secret> [--case-insensitive]");
         return EXIT_USAGE_OR_IO;
     }
     let path = Path::new(&args[0]);

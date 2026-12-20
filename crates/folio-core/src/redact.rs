@@ -175,8 +175,9 @@ fn redact_streams(
 ) {
     for stream in streams {
         for op in &stream.text_ops {
-            let is_utf16be =
-                op.decoded_bytes.len() >= 2 && op.decoded_bytes[0] == 0xFE && op.decoded_bytes[1] == 0xFF;
+            let is_utf16be = op.decoded_bytes.len() >= 2
+                && op.decoded_bytes[0] == 0xFE
+                && op.decoded_bytes[1] == 0xFF;
             for (pat, needle) in patterns.iter().zip(needles.iter()) {
                 let effective = if is_utf16be {
                     encode_utf16be(pat)
@@ -360,7 +361,10 @@ fn audit_non_stream_strings(
 ) {
     let mut pos = 0;
     while pos < bytes.len() {
-        if let Some(s) = streams.iter().find(|b| pos >= b.data_start && pos < b.data_end) {
+        if let Some(s) = streams
+            .iter()
+            .find(|b| pos >= b.data_start && pos < b.data_end)
+        {
             pos = s.data_end;
             continue;
         }
@@ -452,14 +456,21 @@ mod tests {
 
         assert_eq!(res.redacted_bytes.len(), pdf.len());
         assert!(res.audit.passed);
-        assert_eq!(find_subslice(&res.redacted_bytes, b"<2 0 2020>"), Some(find_subslice(&res.redacted_bytes, b"<2 0 2020>").unwrap()));
+        assert_eq!(
+            find_subslice(&res.redacted_bytes, b"<2 0 2020>"),
+            Some(find_subslice(&res.redacted_bytes, b"<2 0 2020>").unwrap())
+        );
         assert_eq!(find_subslice(&res.redacted_bytes, b"123-45-6789"), None);
     }
 
     #[test]
     fn fails_closed_on_custom_dict_hex_secret() {
-        let pdf = build_sample_pdf(b"BT (Public) Tj ET", b"6 0 obj\n<< /Company <536563726574> >>\nendobj");
-        let err = redact_document(&pdf, &["Secret".to_string()], RedactOptions::default()).unwrap_err();
+        let pdf = build_sample_pdf(
+            b"BT (Public) Tj ET",
+            b"6 0 obj\n<< /Company <536563726574> >>\nendobj",
+        );
+        let err =
+            redact_document(&pdf, &["Secret".to_string()], RedactOptions::default()).unwrap_err();
         assert!(matches!(err, FolioError::AuditFailed { remaining } if remaining >= 1));
     }
 }
