@@ -26,7 +26,7 @@ jobs:
 
       - name: Ensure stable Rust components
         run: |
-          rustup toolchain install stable --component rustfmt clippy
+          rustup toolchain install stable --component rustfmt,clippy
           rustup default stable
 
       - name: Check formatting
