@@ -15,7 +15,6 @@ edition = "2021"
 license = "MIT"
 authors = ["Aarush Gupta"]
 repository = "https://github.com/aarush-ships/folio"
-description = "Quiet, zero-upload PDF viewer and byte-verified redactor in pure Rust."
 
 [profile.release]
 opt-level = "s"
