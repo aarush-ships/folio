@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="Folio Byte-Verified PDF Redaction Pipeline Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#525660"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1D4ED8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="360" fill="#F7F7F5"/>
+  <rect x="16" y="16" width="928" height="328" rx="8" fill="#FFFFFF" stroke="#DCDFE4" stroke-width="1"/>
+
+  <text x="40" y="52" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#141518">Folio — Fail-Closed Byte-Excision Pipeline (std-only Rust + WASM)</text>
+  <text x="40" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#525660">Equal-length ASCII 0x20 / hex 20 substitution preserves xref offsets and stream /Length without cosmetic overlays.</text>
+
+  <!-- Stage 1 -->
+  <rect x="40" y="104" width="164" height="104" rx="6" fill="#F7F7F5" stroke="#DCDFE4" stroke-width="1"/>
+  <text x="56" y="128" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#1D4ED8">01 / PARSER</text>
+  <text x="56" y="148" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#141518">Structural Gate</text>
+  <text x="56" y="168" font-family="system-ui, sans-serif" font-size="11" fill="#525660">%PDF-x.y, startxref</text>
+  <text x="56" y="184" font-family="system-ui, sans-serif" font-size="11" fill="#525660">Reject /Encrypt, /ObjStm</text>
+  <text x="56" y="200" font-family="system-ui, sans-serif" font-size="11" fill="#525660">Info dict + XMP spans</text>
+
+  <!-- Stage 2 -->
+  <rect x="236" y="104" width="184" height="104" rx="6" fill="#F7F7F5" stroke="#DCDFE4" stroke-width="1"/>
+  <text x="252" y="128" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#1D4ED8">02 / STREAM</text>
+  <text x="252" y="148" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#141518">Filter &amp; Tj/TJ Lexer</text>
+  <text x="252" y="168" font-family="system-ui, sans-serif" font-size="11" fill="#525660">Reject /FlateDecode etc.</text>
+  <text x="252" y="184" font-family="system-ui, sans-serif" font-size="11" fill="#525660">Decode escapes &amp; hex</text>
+  <text x="252" y="200" font-family="system-ui, sans-serif" font-size="11" fill="#525660">Map split TJ spans</text>
+
+  <!-- Stage 3 -->
+  <rect x="452" y="104" width="196" height="104" rx="6" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.5"/>
+  <text x="468" y="128" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#1D4ED8">03 / REDACT</text>
+  <text x="468" y="148" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#141518">Equal-Length Excision</text>
+  <text x="468" y="168" font-family="system-ui, sans-serif" font-size="11" fill="#141518">Overwrite matches -&gt; 0x20</text>
+  <text x="468" y="184" font-family="system-ui, sans-serif" font-size="11" fill="#141518">Scrub Info &amp; XMP packets</text>
+  <text x="468" y="200" font-family="system-ui, sans-serif" font-size="11" fill="#141518">In-place: len(out)==len(in)</text>
+
+  <!-- Stage 4 -->
+  <rect x="680" y="104" width="236" height="104" rx="6" fill="#F0FDF4" stroke="#166534" stroke-width="1.5"/>
+  <text x="696" y="128" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#166534">04 / FAIL-CLOSED AUDIT</text>
+  <text x="696" y="148" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#141518">Post-Redaction Byte Scan</text>
+  <text x="696" y="168" font-family="system-ui, sans-serif" font-size="11" fill="#166534">Raw bytes + decoded Tj/TJ</text>
+  <text x="696" y="184" font-family="system-ui, sans-serif" font-size="11" fill="#166534">0 remaining -&gt; VERIFIED</text>
+  <text x="696" y="200" font-family="system-ui, sans-serif" font-size="11" fill="#991B1B">&gt;0 remaining -&gt; AuditFailed</text>
+
+  <!-- Arrows -->
+  <line x1="204" y1="156" x2="232" y2="156" stroke="#525660" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="420" y1="156" x2="448" y2="156" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+  <line x1="648" y1="156" x2="676" y2="156" stroke="#1D4ED8" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
+
+  <!-- Bottom Delivery Surfaces -->
+  <rect x="40" y="244" width="276" height="72" rx="6" fill="#FFFFFF" stroke="#DCDFE4" stroke-width="1"/>
+  <text x="56" y="268" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#141518">crates/folio-cli</text>
+  <text x="56" y="288" font-family="system-ui, sans-serif" font-size="11" fill="#525660">inspect | redact | audit (atomic writes)</text>
+  <text x="56" y="304" font-family="ui-monospace, monospace" font-size="10" fill="#525660">Exit codes: 0 pass, 1 fail, 2 usage/IO</text>
+
+  <rect x="342" y="244" width="276" height="72" rx="6" fill="#FFFFFF" stroke="#DCDFE4" stroke-width="1"/>
+  <text x="358" y="268" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#141518">crates/folio-wasm</text>
+  <text x="358" y="288" font-family="system-ui, sans-serif" font-size="11" fill="#525660">wasm-bindgen 0.2 (&lt; 250 KiB bundle)</text>
+  <text x="358" y="304" font-family="ui-monospace, monospace" font-size="10" fill="#525660">inspect_pdf_json | redact_pdf_bytes</text>
+
+  <rect x="644" y="244" width="272" height="72" rx="6" fill="#FFFFFF" stroke="#DCDFE4" stroke-width="1"/>
+  <text x="660" y="268" font-family="ui-monospace, monospace" font-size="11" font-weight="600" fill="#141518">web/index.html (Cloudflare $0)</text>
+  <text x="660" y="288" font-family="system-ui, sans-serif" font-size="11" fill="#525660">Zero-upload 3-pane workbench + JS fallback</text>
+  <text x="660" y="304" font-family="ui-monospace, monospace" font-size="10" fill="#525660">Strict CSP, COOP/COEP, 0 innerHTML</text>
+</svg>

@@ -1,0 +1,10 @@
+[package]
+name = "folio-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "std-only PDF parser, equal-length byte redactor, and fail-closed byte auditor."
+
+# Zero external dependencies: std-only by design.
+[dependencies]

@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/folio-core",
+    "crates/folio-cli",
+]
+exclude = [
+    "crates/folio-wasm",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+authors = ["Aarush Gupta"]
+repository = "https://github.com/aarush-ships/folio"
+description = "Quiet, zero-upload PDF viewer and byte-verified redactor in pure Rust."
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

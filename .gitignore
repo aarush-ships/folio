@@ -1,0 +1,13 @@
+/target/
+crates/folio-wasm/pkg/
+crates/folio-wasm/target/
+**/*.rs.bk
+*.pdb
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+instruction.md

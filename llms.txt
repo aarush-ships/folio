@@ -1,0 +1,19 @@
+# Folio (aarush-ships/folio)
+
+> Quiet, zero-upload PDF inspector and byte-verified redactor built in pure Rust (`std`-only core), native CLI, `wasm-bindgen` bridge, and static zero-dependency web workbench.
+
+## Core Invariant
+Never draw cosmetic black boxes over live PDF text. Excise matching secrets in-place from uncompressed `Tj`/`TJ` streams (including split kerning arrays and hex strings), Info metadata (`/Title`, `/Author`, `/Subject`, `/Keywords`, `/Creator`, `/Producer`), and XMP packets (`<?xpacket`, `<x:xmpmeta`) using equal-length ASCII space (`0x20`) or hex `20` substitution so `xref` offsets and `/Length` values remain valid. Run a mandatory fail-closed byte audit (`AuditFailed` or `UnsupportedFilter`) after every redaction.
+
+## Workspace Layout
+- `crates/folio-core`: Rust 2021, zero external crates (`lib.rs`, `lexer.rs`, `parser.rs`, `stream.rs`, `redact.rs`)
+- `crates/folio-cli`: Depends only on `folio-core`; commands `inspect`, `redact`, `audit`; exit codes `0` (pass), `1` (audit/filter fail), `2` (usage/IO/parse error)
+- `crates/folio-wasm`: Excluded from default workspace members; depends only on `folio-core` + `wasm-bindgen = "0.2"`
+- `web/index.html`: Self-contained static workbench with automatic WASM loading and deterministic JS-Local parity fallback
+- `scripts/smoke_verify.py`: Zero-Rust Python 3.11 verification script
+
+## Engineering Guardrails
+- Zero `.unwrap()` / `.expect()` outside `#[cfg(test)]`
+- Cyclomatic complexity <= 10 per function
+- Zero `innerHTML` or DOM XSS sinks in `web/index.html`
+- Fail-closed on `/Encrypt`, `/ObjStm`, any `/Filter`, and surviving raw/decoded matches
