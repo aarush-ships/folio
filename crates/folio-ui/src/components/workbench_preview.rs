@@ -34,7 +34,11 @@ pub fn TabButton(
 }
 
 fn extracted_pane(result: &RedactionReport) -> AnyView {
-    let lines = result.after.as_ref().map(extracted_lines).unwrap_or_default();
+    let lines = result
+        .after
+        .as_ref()
+        .map(extracted_lines)
+        .unwrap_or_default();
     view! {
         <div class="flex flex-col gap-3">
             <div class="flex items-center justify-between text-xs font-mono-tabular" style="color: var(--muted)">
@@ -121,7 +125,11 @@ fn meta_pane(result: &RedactionReport) -> AnyView {
 #[component]
 pub fn WorkbenchPreview() -> impl IntoView {
     let sample = sample_pdf();
-    let result = Arc::new(redact_report(&sample, &default_targets(), RedactOptions::default()));
+    let result = Arc::new(redact_report(
+        &sample,
+        &default_targets(),
+        RedactOptions::default(),
+    ));
     let notes = decoy_notes(&sample);
     let tab = RwSignal::new(Tab::Extracted);
     let pane_result = Arc::clone(&result);

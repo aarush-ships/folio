@@ -31,9 +31,7 @@ fn tauri_fn(path: &[&str]) -> Option<(JsValue, Function)> {
 
 /// `true` inside the Tauri desktop or mobile shell.
 pub fn is_tauri() -> bool {
-    window()
-        .and_then(|w| get(&w.into(), "__TAURI__"))
-        .is_some()
+    window().and_then(|w| get(&w.into(), "__TAURI__")).is_some()
 }
 
 /// Human label for the runtime the UI is executing in.
@@ -77,13 +75,12 @@ async fn tauri_save(name: &str, bytes: &[u8]) -> Result<Option<String>, String> 
 }
 
 fn browser_download(name: &str, bytes: &[u8], mime: &str) -> Result<(), String> {
-    let document = window()
-        .and_then(|w| w.document())
-        .ok_or("No document")?;
+    let document = window().and_then(|w| w.document()).ok_or("No document")?;
     let parts = Array::of1(&Uint8Array::from(bytes));
     let props = web_sys::BlobPropertyBag::new();
     props.set_type(mime);
-    let blob = web_sys::Blob::new_with_u8_array_sequence_and_options(&parts, &props).map_err(js_err)?;
+    let blob =
+        web_sys::Blob::new_with_u8_array_sequence_and_options(&parts, &props).map_err(js_err)?;
     let url = web_sys::Url::create_object_url_with_blob(&blob).map_err(js_err)?;
     let anchor: web_sys::HtmlAnchorElement = document
         .create_element("a")
@@ -131,7 +128,9 @@ pub fn install_external_link_handler() {
         return;
     };
     let handler = Closure::<dyn FnMut(web_sys::MouseEvent)>::new(|event: web_sys::MouseEvent| {
-        let Some(target) = event.target().and_then(|t| t.dyn_into::<web_sys::Element>().ok())
+        let Some(target) = event
+            .target()
+            .and_then(|t| t.dyn_into::<web_sys::Element>().ok())
         else {
             return;
         };
@@ -192,7 +191,6 @@ pub async fn read_file(file: &web_sys::File) -> Result<Vec<u8>, String> {
     let buffer = JsFuture::from(file.array_buffer()).await.map_err(js_err)?;
     Ok(Uint8Array::new(&buffer).to_vec())
 }
-
 
 /// Yield to the browser for one frame so pending UI updates paint.
 pub async fn next_frame() {

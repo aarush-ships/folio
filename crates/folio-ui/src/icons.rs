@@ -127,4 +127,3 @@ pub fn Upload(#[prop(into, optional)] class: String) -> impl IntoView {
         </svg>
     }
 }
-

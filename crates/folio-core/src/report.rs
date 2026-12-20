@@ -476,9 +476,15 @@ mod tests {
         assert_eq!(report.redacted.len(), pdf.len());
         assert_eq!(report.remaining, 0);
         assert!(report.xref_preserved);
-        assert!(report.terms.iter().all(|t| t.hits_before > 0 && t.hits_after == 0));
+        assert!(report
+            .terms
+            .iter()
+            .all(|t| t.hits_before > 0 && t.hits_after == 0));
         for term in SAMPLE_TARGETS {
-            assert!(!contains(&report.redacted, term.as_bytes()), "{term} survived");
+            assert!(
+                !contains(&report.redacted, term.as_bytes()),
+                "{term} survived"
+            );
         }
         assert_ne!(report.sha256_before, report.sha256_after);
         assert_eq!(report.sha256_after.len(), 64);
@@ -493,7 +499,10 @@ mod tests {
         let sum: usize = report.diffs.iter().map(|d| d.before.len()).sum();
         assert_eq!(sum, report.total_overwritten);
         for diff in &report.diffs {
-            assert!(diff.after.iter().all(|b| *b == b' ' || *b == b'2' || *b == b'0'));
+            assert!(diff
+                .after
+                .iter()
+                .all(|b| *b == b' ' || *b == b'2' || *b == b'0'));
             assert_eq!(diff.before.len(), diff.after.len());
         }
     }

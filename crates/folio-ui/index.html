@@ -20,7 +20,7 @@
     <link data-trunk rel="copy-file" href="assets/sitemap.xml" />
     <link data-trunk rel="copy-file" href="assets/_headers" />
     <link data-trunk rel="copy-file" href="assets/_redirects" />
-    <link data-trunk rel="rust" data-wasm-opt="z" data-bin="folio-ui" />
+    <link data-trunk rel="rust" data-wasm-opt="z" data-wasm-opt-params="--enable-bulk-memory --enable-bulk-memory-opt --enable-nontrapping-float-to-int --enable-sign-ext --enable-mutable-globals --enable-reference-types --enable-multivalue" data-bin="folio-ui" />
   </head>
   <body>
     <noscript>Folio's workbench runs as WebAssembly in your browser. Please enable JavaScript to load it.</noscript>

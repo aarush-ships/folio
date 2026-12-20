@@ -43,7 +43,11 @@ pub fn HeroDiffPreview() -> impl IntoView {
     });
     let diff = Memo::new(move |_| report.with(primary_diff));
 
-    let before_hex = move || diff.get().map(|d| hex_spaced(&d.before)).unwrap_or_default();
+    let before_hex = move || {
+        diff.get()
+            .map(|d| hex_spaced(&d.before))
+            .unwrap_or_default()
+    };
     let after_hex = move || diff.get().map(|d| hex_spaced(&d.after)).unwrap_or_default();
     let width = move || diff.get().map_or(selected.get().len(), |d| d.before.len());
 

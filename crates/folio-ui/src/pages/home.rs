@@ -331,7 +331,7 @@ pub fn HomePage() -> impl IntoView {
                                 </h3>
                                 <pre class="p-3 rounded-lg text-xs folio-code-wrap overflow-x-auto" style="background-color: var(--bg); border: 1px solid var(--line); color: var(--ink)">
                                     {format!("git clone {GITHUB_REPO}
-cd folio && cargo build --release")}
+    cd folio && cargo build --release")}
                                 </pre>
                                 <div class="mt-auto pt-2">
                                     <a href=GITHUB_REPO target="_blank" rel="noopener noreferrer" class="folio-btn-secondary w-full">

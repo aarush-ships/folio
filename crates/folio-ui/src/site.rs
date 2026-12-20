@@ -18,9 +18,18 @@ pub struct NavLink {
 }
 
 pub const NAV_LINKS: [NavLink; 3] = [
-    NavLink { href: "/workbench", label: "Workbench" },
-    NavLink { href: "/docs", label: "Docs" },
-    NavLink { href: "/security", label: "Security" },
+    NavLink {
+        href: "/workbench",
+        label: "Workbench",
+    },
+    NavLink {
+        href: "/docs",
+        label: "Docs",
+    },
+    NavLink {
+        href: "/security",
+        label: "Security",
+    },
 ];
 
 /// Prefix a site path with [`BASE`] for plain `<a>` / asset links.

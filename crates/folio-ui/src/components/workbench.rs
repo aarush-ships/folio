@@ -86,7 +86,9 @@ impl Wb {
         spawn_local(async move {
             match platform::read_file(&file).await {
                 Ok(bytes) => self.load(&file.name(), bytes, None),
-                Err(_) => self.notice.set("Unable to read the selected local file.".to_string()),
+                Err(_) => self
+                    .notice
+                    .set("Unable to read the selected local file.".to_string()),
             }
         });
     }
@@ -98,7 +100,9 @@ impl Wb {
         }
         self.target_input.set(String::new());
         if self.targets.with_untracked(|t| t.contains(&cleaned)) {
-            self.notice.set(format!("\"{cleaned}\" is already in the redaction target list."));
+            self.notice.set(format!(
+                "\"{cleaned}\" is already in the redaction target list."
+            ));
             return;
         }
         self.targets.update(|t| t.push(cleaned));
@@ -113,12 +117,14 @@ impl Wb {
 
     fn redact(self) {
         let Some(source) = self.source.get_untracked() else {
-            self.notice.set("Load the sample PDF or drop a local PDF first.".to_string());
+            self.notice
+                .set("Load the sample PDF or drop a local PDF first.".to_string());
             return;
         };
         let targets = self.targets.get_untracked();
         if targets.is_empty() {
-            self.notice.set("Add at least one target string to excise.".to_string());
+            self.notice
+                .set("Add at least one target string to excise.".to_string());
             return;
         }
         self.working.set(true);
@@ -151,14 +157,20 @@ impl Wb {
         if red.status != RedactionStatus::VerifiedClean {
             return;
         }
-        let name = format!("{}.redacted.pdf", base_name(&self.file_name.get_untracked()));
+        let name = format!(
+            "{}.redacted.pdf",
+            base_name(&self.file_name.get_untracked())
+        );
         self.save(name, red.redacted.clone(), "application/pdf");
     }
 
     fn export_json(self) {
         let file = self.file_name.get_untracked();
         let now = platform::now_iso();
-        let json = match (self.redaction.get_untracked(), self.inspection.get_untracked()) {
+        let json = match (
+            self.redaction.get_untracked(),
+            self.inspection.get_untracked(),
+        ) {
             (Some(red), _) => red.to_json(&file, &now),
             (None, Some(insp)) => inspection_json(&file, &insp, &now),
             (None, None) => return,
@@ -168,7 +180,8 @@ impl Wb {
     }
 
     fn is_blocked(self) -> bool {
-        self.inspection.with(|i| i.as_ref().is_some_and(|i| !i.ok()))
+        self.inspection
+            .with(|i| i.as_ref().is_some_and(|i| !i.ok()))
     }
 
     fn status(self) -> Option<RedactionStatus> {
@@ -196,7 +209,10 @@ fn Toolbar(wb: Wb, input: NodeRef<html::Input>) -> impl IntoView {
         }
     };
     let on_change = move |ev: ev::Event| {
-        let Some(el) = ev.target().and_then(|t| t.dyn_into::<web_sys::HtmlInputElement>().ok()) else {
+        let Some(el) = ev
+            .target()
+            .and_then(|t| t.dyn_into::<web_sys::HtmlInputElement>().ok())
+        else {
             return;
         };
         if let Some(file) = el.files().and_then(|f| f.get(0)) {
@@ -252,7 +268,9 @@ fn TargetsPane(wb: Wb) -> impl IntoView {
         ev.prevent_default();
         wb.add_target();
     };
-    let disabled = move || wb.source.with(Option::is_none) || wb.targets.with(Vec::is_empty) || wb.working.get();
+    let disabled = move || {
+        wb.source.with(Option::is_none) || wb.targets.with(Vec::is_empty) || wb.working.get()
+    };
     view! {
         <section aria-label="Redaction targets and structural gate" class="col-span-12 lg:col-span-3 folio-surface p-4 flex flex-col gap-5 min-w-0">
             <div class="flex flex-col gap-3">
@@ -338,7 +356,11 @@ fn DropZone(wb: Wb, input: NodeRef<html::Input>) -> impl IntoView {
     let on_drop = move |ev: ev::DragEvent| {
         ev.prevent_default();
         wb.dragging.set(false);
-        if let Some(file) = ev.data_transfer().and_then(|d| d.files()).and_then(|f| f.get(0)) {
+        if let Some(file) = ev
+            .data_transfer()
+            .and_then(|d| d.files())
+            .and_then(|f| f.get(0))
+        {
             wb.load_file(file);
         }
     };
@@ -563,16 +585,27 @@ fn InspectPane(wb: Wb, input: NodeRef<html::Input>) -> impl IntoView {
 fn status_line(wb: Wb) -> (String, &'static str) {
     let red = wb.redaction.get();
     match red.as_ref().map(|r| r.status) {
-        Some(RedactionStatus::VerifiedClean) => ("VerifiedClean · 0 matches remaining".to_string(), "color: var(--earth)"),
+        Some(RedactionStatus::VerifiedClean) => (
+            "VerifiedClean · 0 matches remaining".to_string(),
+            "color: var(--earth)",
+        ),
         Some(RedactionStatus::AuditFailed) => (
-            format!("AuditFailed · {} matches remaining", red.as_ref().map_or(0, |r| r.remaining)),
+            format!(
+                "AuditFailed · {} matches remaining",
+                red.as_ref().map_or(0, |r| r.remaining)
+            ),
             "color: var(--focal-red)",
         ),
         _ if wb.is_blocked() => {
-            let code = wb.inspection.with(|i| i.as_ref().and_then(|i| i.error_code)).unwrap_or("BLOCKED");
+            let code = wb
+                .inspection
+                .with(|i| i.as_ref().and_then(|i| i.error_code))
+                .unwrap_or("BLOCKED");
             (format!("BLOCKED · {code}"), "color: var(--focal-red)")
         }
-        _ if wb.source.with(Option::is_some) => ("Ready to redact & audit".to_string(), "color: var(--muted)"),
+        _ if wb.source.with(Option::is_some) => {
+            ("Ready to redact & audit".to_string(), "color: var(--muted)")
+        }
         _ => ("No document loaded".to_string(), "color: var(--muted)"),
     }
 }

@@ -117,8 +117,14 @@ fn json_str(value: &str) -> String {
 
 /// Audit JSON for a document that was inspected but not redacted.
 pub fn inspection_json(file_name: &str, report: &InspectionReport, timestamp: &str) -> String {
-    let status = if report.ok() { "InspectedClean" } else { "Blocked" };
-    let code = report.error_code.map_or_else(|| "null".to_string(), json_str);
+    let status = if report.ok() {
+        "InspectedClean"
+    } else {
+        "Blocked"
+    };
+    let code = report
+        .error_code
+        .map_or_else(|| "null".to_string(), json_str);
     let message = report
         .error_message
         .as_deref()

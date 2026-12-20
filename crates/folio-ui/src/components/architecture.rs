@@ -44,7 +44,11 @@ const STAGES: [Stage; 4] = [
 ];
 
 fn stage_style(stage: &Stage) -> String {
-    let bg = if stage.index == "04" { "var(--elevated)" } else { "var(--bg)" };
+    let bg = if stage.index == "04" {
+        "var(--elevated)"
+    } else {
+        "var(--bg)"
+    };
     let border = if stage.index == "03" || stage.index == "04" {
         "1px solid var(--earth)"
     } else {
