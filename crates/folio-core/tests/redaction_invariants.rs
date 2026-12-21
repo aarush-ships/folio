@@ -12,9 +12,18 @@ fn pdf_with(stream_body: &[u8], info: &[u8], extra_obj: &[u8]) -> Vec<u8> {
         offs.push(pdf.len());
         pdf.extend_from_slice(body);
     };
-    obj(&mut pdf, b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-    obj(&mut pdf, b"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
-    obj(&mut pdf, b"3 0 obj\n<< /Type /Page /Parent 2 0 R /Contents 4 0 R >>\nendobj\n");
+    obj(
+        &mut pdf,
+        b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+    );
+    obj(
+        &mut pdf,
+        b"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+    );
+    obj(
+        &mut pdf,
+        b"3 0 obj\n<< /Type /Page /Parent 2 0 R /Contents 4 0 R >>\nendobj\n",
+    );
     let mut s = format!("4 0 obj\n<< /Length {} >>\nstream\n", stream_body.len()).into_bytes();
     s.extend_from_slice(stream_body);
     s.extend_from_slice(b"\nendstream\nendobj\n");
@@ -114,11 +123,17 @@ fn overlapping_patterns_are_both_removed() {
 fn case_sensitivity_is_respected_both_ways() {
     let pdf = pdf_with(b"BT (Password: hunter2 HUNTER2) Tj ET", INFO, b"");
     let sensitive = redact_ok(&pdf, &["hunter2"], RedactOptions::default());
-    assert!(contains(&sensitive, b"HUNTER2"), "case-sensitive leaves other case");
+    assert!(
+        contains(&sensitive, b"HUNTER2"),
+        "case-sensitive leaves other case"
+    );
     let insensitive = redact_ok(
         &pdf,
         &["hunter2"],
-        RedactOptions { case_insensitive: true, ..Default::default() },
+        RedactOptions {
+            case_insensitive: true,
+            ..Default::default()
+        },
     );
     assert!(!contains(&insensitive, b"HUNTER2"));
     assert!(!contains(&insensitive, b"hunter2"));
@@ -160,9 +175,16 @@ fn utf16be_text_is_matched_with_non_ascii_pattern() {
 
 #[test]
 fn matching_info_entry_is_blanked_and_others_kept() {
-    let pdf = pdf_with(b"BT (x) Tj ET", b"/Author (Jane Doe) /Title (Public Report)", b"");
+    let pdf = pdf_with(
+        b"BT (x) Tj ET",
+        b"/Author (Jane Doe) /Title (Public Report)",
+        b"",
+    );
     let out = redact_ok(&pdf, &["Jane"], RedactOptions::default());
-    assert!(!contains(&out, b"Doe"), "the whole matching value is blanked");
+    assert!(
+        !contains(&out, b"Doe"),
+        "the whole matching value is blanked"
+    );
     assert!(contains(&out, b"(Public Report)"));
 }
 

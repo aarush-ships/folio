@@ -172,7 +172,10 @@ def strip_cfg_test_blocks(src: str) -> str:
 
 
 def check_rust_production_hygiene() -> None:
-    rs_files = sorted((ROOT / "crates").rglob("*.rs"))
+    # Cargo integration tests (crates/*/tests/) are test-only code, like #[cfg(test)] blocks.
+    rs_files = sorted(
+        rs for rs in (ROOT / "crates").rglob("*.rs") if "tests" not in rs.relative_to(ROOT).parts[2:3]
+    )
     forbidden = re.compile(
         r"\.(?:unwrap|expect)\s*\(|\b(?:panic|todo|unimplemented|unreachable)!\s*\(|\bunsafe\b"
     )
